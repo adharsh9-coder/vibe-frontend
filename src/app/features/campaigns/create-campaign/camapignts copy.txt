@@ -1,0 +1,74 @@
+import { Component } from '@angular/core';
+import { RouterModule } from '@angular/router';
+import { FormsModule } from '@angular/forms';        // ✅ For ngModel
+import { CommonModule } from '@angular/common';      // ✅ For *ngFor, *ngIf
+
+@Component({
+  selector: 'app-create-campaign',
+  standalone: true,
+  imports: [
+    RouterModule,
+    FormsModule,      // ✅ Required for [(ngModel)]
+    CommonModule      // ✅ Required for *ngFor, [class.active]
+  ],
+  templateUrl: './create-campaign.component.html',
+  styleUrl: './create-campaign.component.css'
+})
+export class CreateCampaignComponent {
+  // Form submission data (exact backend mapping)
+  selectedAgeGroup: string = '18–24';
+  selectedTone: string = '';
+  
+  ageGroups = ['18–24', '25–34', '35–44', '45+'];
+  tones = ['Cheerful', 'Luxury', 'Professional', 'Bold'];
+  
+  platforms = [
+    { name: 'Instagram', checked: true },
+    { name: 'Meta / Facebook', checked: false },
+    { name: 'Google Ads', checked: false }
+  ];
+
+  selectAgeGroup(group: string) {
+    this.selectedAgeGroup = group;
+  }
+
+  selectTone(tone: string) {
+    this.selectedTone = this.selectedTone === tone ? '' : tone;
+  }
+
+  async submitCampaign() {
+    // Exact backend field mapping
+    const submitData = {
+      campaignName: (document.querySelector('.campaign-name') as HTMLInputElement)?.value || '',
+      objectives: (document.querySelector('.objectives') as HTMLSelectElement)?.value || '',
+      platform: this.platforms.filter(p => p.checked).map(p => p.name).join(', '),
+      brand_name: (document.querySelector('.brand-name') as HTMLInputElement)?.value || '',
+      product_name: (document.querySelector('.product-name') as HTMLInputElement)?.value || '',
+      category: (document.querySelector('.category') as HTMLInputElement)?.value || '',
+      price: (document.querySelector('.price') as HTMLInputElement)?.value || '',
+      ageGroup: this.selectedAgeGroup,
+      tone: this.selectedTone,
+      duration: (document.querySelector('.duration') as HTMLInputElement)?.value || '',
+      colors: (document.querySelector('.colors') as HTMLInputElement)?.value || ''
+    };
+
+    try {
+      const response = await fetch('http://localhost:8000/submit-campaign', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(submitData)
+      });
+
+      const result = await response.json();
+      
+      if (result.status === 'Success') {
+        alert(`✅ Campaign submitted! Batch ID: ${result.batch_id}`);
+        // Optional: reset form or navigate
+      } else {
+        alert('❌ Error: ' + result.message);
+      }
+    } catch (error) {
+      alert('❌ Submission failed: ' + error);
+    }
+  }
+}

@@ -1,4 +1,4 @@
-<div class="architect-wrapper">
+<!-- <div class="architect-wrapper">
   <div class="architect-container">
     <h1 class="main-title">CAMPAIGN ARCHITECT</h1>
 
@@ -79,32 +79,41 @@
 
     <div class="form-section">
       <label class="vibe-label">Target Audience (Age Group):</label>
-      <div class="chip-row">
-        <button class="vibe-chip active">18–24</button>
-        <button class="vibe-chip">25–34</button>
-        <button class="vibe-chip">35–44</button>
-        <button class="vibe-chip">45+</button>
+      <div class="chip-row chip-row-wrap">
+        <button 
+          *ngFor="let group of ageGroups"
+          class="vibe-chip-purple"
+          [class.active]="selectedAgeGroup === group"
+          (click)="selectAgeGroup(group)">
+          {{ group }}
+        </button>
       </div>
     </div>
 
     <div class="form-section">
       <label class="vibe-label">Tone / Vibe:</label>
-      <div class="chip-row">
-        <button class="vibe-chip-purple">Cheerful</button>
-        <button class="vibe-chip-purple">Luxury</button>
-        <button class="vibe-chip-purple">Professional</button>
-        <button class="vibe-chip-purple">Bold</button>
+      <div class="chip-row chip-row-wrap">
+        <button 
+          *ngFor="let tone of tones"
+          class="vibe-chip-purple"
+          [class.active]="selectedTone === tone"
+          (click)="selectTone(tone)">
+          {{ tone }}
+        </button>
       </div>
     </div>
 
-    <div class="upload-row">
-      <div class="upload-box">
-        <label class="vibe-label">Product Images:</label>
-        <button class="vibe-btn-sm">Upload Photos</button>
-      </div>
-      <div class="upload-box">
-        <label class="vibe-label">Reference Styles:</label>
-        <button class="vibe-btn-sm">Upload Style Ref</button>
+    <div class="form-section">
+      <label class="vibe-label">Assets:</label>
+      <div class="upload-row upload-row-wrap">
+        <div class="upload-box">
+          <span class="vibe-label-small">Product Images:</span>
+          <button class="vibe-btn-sm">Upload Photos</button>
+        </div>
+        <div class="upload-box">
+          <span class="vibe-label-small">Reference Styles:</span>
+          <button class="vibe-btn-sm">Upload Style Ref</button>
+        </div>
       </div>
     </div>
 
@@ -114,4 +123,161 @@
   </button>
     </div>
   </div>
+</div> -->
+
+<div class="architect-wrapper">
+  <div class="architect-container">
+    <h1 class="main-title">CAMPAIGN ARCHITECT</h1>
+
+    <!-- Campaign Name -->
+    <div class="form-section">
+      <label class="vibe-label">Campaign Name:</label>
+      <input type="text" class="vibe-input campaign-name" placeholder="Enter campaign name...">
+    </div>
+
+    <!-- Objectives + Duration -->
+    <div class="input-grid">
+      <div class="form-section">
+        <label class="vibe-label">Campaign Objectives:</label>
+        <select class="vibe-select objectives">
+          <option value="">Select Objective</option>
+          <option value="Brand Awareness">Brand Awareness</option>
+          <option value="Sales / Conversions">Sales / Conversions</option>
+          <option value="Lead Generation">Lead Generation</option>
+        </select>
+      </div>
+      <div class="form-section">
+        <label class="vibe-label">Duration:</label>
+        <input type="text" class="vibe-input duration" placeholder="e.g. 2 Weeks / 30 Days">
+      </div>
+    </div>
+
+    <!-- Platform Channels -->
+    <div class="form-section">
+      <label class="vibe-label">Platform Channels (Select all that apply):</label>
+      <div class="check-row">
+        <label class="custom-check">
+          <input type="checkbox" [(ngModel)]="platforms[0].checked"> 
+          <span></span> Instagram
+        </label>
+        <label class="custom-check">
+          <input type="checkbox" [(ngModel)]="platforms[1].checked"> 
+          <span></span> Meta / Facebook
+        </label>
+        <label class="custom-check">
+          <input type="checkbox" [(ngModel)]="platforms[2].checked"> 
+          <span></span> Google Ads
+        </label>
+      </div>
+    </div>
+
+    <div class="section-divider"></div>
+
+    <h2 class="section-header">BRAND & PRODUCT IDENTITY</h2>
+    
+    <!-- Brand + Product Name -->
+    <div class="input-grid">
+      <div class="form-section">
+        <label class="vibe-label">Brand Name:</label>
+        <input type="text" class="vibe-input brand-name" placeholder="e.g. VibeBeauty">
+      </div>
+      <div class="form-section">
+        <label class="vibe-label">Product Name:</label>
+        <input type="text" class="vibe-input product-name" placeholder="e.g. Glow Serum">
+      </div>
+    </div>
+
+    <!-- Category + Price -->
+    <div class="input-grid">
+      <div class="form-section">
+        <label class="vibe-label">Product Category:</label>
+        <input type="text" class="vibe-input category" placeholder="e.g. Skincare / Cosmetics">
+      </div>
+      <div class="form-section">
+        <label class="vibe-label">Price:</label>
+        <input type="text" class="vibe-input price" placeholder="e.g. $45.00">
+      </div>
+    </div>
+
+    <!-- Product Highlights -->
+    <div class="form-section">
+      <label class="vibe-label">Product Highlights:</label>
+      <textarea class="vibe-textarea highlights" placeholder="What makes this product special?"></textarea>
+    </div>
+
+    <!-- Ingredients -->
+    <div class="form-section">
+      <label class="vibe-label">Ingredients:</label>
+      <textarea class="vibe-textarea ingredients" placeholder="List key ingredients..."></textarea>
+    </div>
+
+    <div class="section-divider"></div>
+
+    <h2 class="section-header">VISUALS & TARGETING</h2>
+
+    <!-- Visual Elements -->
+    <div class="form-section">
+      <label class="vibe-label">Visual Elements:</label>
+      <textarea class="vibe-textarea visuals" placeholder="e.g. Neon colors, soft lighting..."></textarea>
+    </div>
+
+    <!-- Colors -->
+    <div class="form-section">
+      <label class="vibe-label">Colors (hex codes):</label>
+      <input type="text" class="vibe-input colors" placeholder="e.g. #FFD700, #FFFFFF, #F5F5DC">
+    </div>
+
+    <!-- Target Audience Chips -->
+    <div class="form-section">
+      <label class="vibe-label">Target Audience (Age Group):</label>
+      <div class="chip-row chip-row-wrap">
+        <button 
+          *ngFor="let group of ageGroups"
+          class="vibe-chip-purple"
+          [class.active]="selectedAgeGroup === group"
+          (click)="selectAgeGroup(group)">
+          {{ group }}
+        </button>
+      </div>
+    </div>
+
+    <!-- Tone Chips -->
+    <div class="form-section">
+      <label class="vibe-label">Tone / Vibe:</label>
+      <div class="chip-row chip-row-wrap">
+        <button 
+          *ngFor="let tone of tones"
+          class="vibe-chip-purple"
+          [class.active]="selectedTone === tone"
+          (click)="selectTone(tone)">
+          {{ tone }}
+        </button>
+      </div>
+    </div>
+
+    <!-- File Uploads -->
+    <div class="form-section">
+      <label class="vibe-label">Assets:</label>
+      <div class="upload-row upload-row-wrap">
+        <div class="upload-box">
+          <span class="vibe-label-small">Product Images:</span>
+          <input type="file" class="file-input" id="product-images" multiple accept="image/*">
+          <label for="product-images" class="vibe-btn-sm">Upload Photos</label>
+        </div>
+        <div class="upload-box">
+          <span class="vibe-label-small">Reference Styles:</span>
+          <input type="file" class="file-input" id="style-ref" accept="image/*">
+          <label for="style-ref" class="vibe-btn-sm">Upload Style Ref</label>
+        </div>
+      </div>
+    </div>
+
+    <!-- Submit -->
+    <div class="footer-action">
+      <button class="vibe-btn-primary" (click)="submitCampaign()">
+        🚀 Submit Campaign
+      </button>
+    </div>
+  </div>
 </div>
+
